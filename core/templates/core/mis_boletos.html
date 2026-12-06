@@ -1,0 +1,389 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis boletos | MOONLIGHT CINEMA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #050b19;
+            color: white;
+        }
+
+        header {
+            background: linear-gradient(120deg, #030817, #101b35, #030817);
+            border-bottom: 2px solid #bd873d;
+            padding: 22px 20px;
+        }
+
+        .encabezado-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 18px;
+            flex-wrap: wrap;
+            text-align: center;
+        }
+
+        .logo-cinema {
+            width: 90px;
+            height: 90px;
+            object-fit: contain;
+        }
+
+        .texto-header h1 {
+            margin: 0;
+            font-size: 40px;
+            color: #f5e5c4;
+            letter-spacing: 1px;
+        }
+
+        .texto-header p {
+            margin: 10px 0 0;
+            color: #d4b77e;
+            font-size: 16px;
+        }
+
+        .contenido {
+            width: 92%;
+            max-width: 1400px;
+            margin: 40px auto 60px;
+        }
+
+        .titulo-principal {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .titulo-principal h2 {
+            margin: 0;
+            color: #f3d49b;
+            font-size: 42px;
+        }
+
+        .titulo-principal p {
+            color: #d6dbe4;
+            font-size: 18px;
+            margin-top: 12px;
+        }
+
+        .resumen-usuario {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .resumen-usuario h3 {
+            margin: 0 0 12px;
+            font-size: 24px;
+            color: #f5e5c4;
+        }
+
+        .resumen-usuario p {
+            margin: 8px 0;
+            color: #d6dbe4;
+            font-size: 17px;
+        }
+
+        .resumen-usuario .total {
+            color: #f3d49b;
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 12px;
+        }
+
+        .lista-boletos {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 28px;
+        }
+
+        .boleto-card {
+            background: linear-gradient(145deg, #101c33, #080f20);
+            border: 2px solid #b78b4b;
+            padding: 26px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+            transition: 0.3s;
+        }
+
+        .boleto-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 24px rgba(198,145,65,0.20);
+        }
+
+        .boleto-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .ticket-icono {
+            font-size: 28px;
+        }
+
+        .boleto-numero {
+            color: #d4b77e;
+            font-size: 15px;
+        }
+
+        .pelicula {
+            font-size: 33px;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 10px 0 18px;
+        }
+
+        .dato {
+            margin: 12px 0;
+            font-size: 17px;
+            color: #e1e6ee;
+            line-height: 1.5;
+        }
+
+        .dato strong {
+            color: #f3d49b;
+        }
+
+        .asiento-box {
+            margin: 18px 0;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid #34415b;
+            padding: 14px;
+            text-align: center;
+            color: #f5e5c4;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .estado {
+            display: inline-block;
+            margin-top: 14px;
+            background: #1f4d2c;
+            color: #d8ffd8;
+            border: 1px solid #6bb07a;
+            padding: 10px 16px;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        .referencia {
+            margin-top: 16px;
+            color: #d4d8e0;
+            font-size: 14px;
+            word-break: break-word;
+        }
+
+        .sin-boletos {
+            background: linear-gradient(145deg, #101c33, #080f20);
+            border: 2px solid #b78b4b;
+            padding: 40px 25px;
+            text-align: center;
+        }
+
+        .sin-boletos h3 {
+            color: #f3d49b;
+            font-size: 28px;
+            margin-top: 0;
+        }
+
+        .sin-boletos p {
+            color: #d6dbe4;
+            font-size: 17px;
+            margin-bottom: 25px;
+        }
+
+        .acciones {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .boton {
+            display: inline-block;
+            background: linear-gradient(#e52232, #8b0714);
+            color: white;
+            text-decoration: none;
+            padding: 14px 28px;
+            font-weight: bold;
+            border: 1px solid #ff6b6b;
+            margin: 8px;
+            transition: 0.3s;
+        }
+
+        .boton:hover {
+            background: #ff273c;
+            box-shadow: 0 0 14px rgba(255,40,60,0.35);
+        }
+
+        footer {
+            background: #020713;
+            border-top: 2px solid #bd873d;
+            color: #d4b77e;
+            text-align: center;
+            padding: 24px;
+            margin-top: 55px;
+        }
+
+        footer h3 {
+            margin: 0 0 8px;
+            color: #f5e5c4;
+            letter-spacing: 1px;
+        }
+
+        footer p {
+            margin: 0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 1000px) {
+            .lista-boletos {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .logo-cinema {
+                width: 75px;
+                height: 75px;
+            }
+
+            .texto-header h1 {
+                font-size: 30px;
+            }
+
+            .titulo-principal h2 {
+                font-size: 32px;
+            }
+
+            .pelicula {
+                font-size: 26px;
+            }
+
+            .boleto-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="encabezado-logo">
+        <img
+            src="{% static 'core/img/LOGOTIPO.png' %}"
+            alt="Logotipo MOONLIGHT CINEMA"
+            class="logo-cinema"
+        >
+
+        <div class="texto-header">
+            <h1>MOONLIGHT CINEMA</h1>
+            <p>Tu experiencia cinematográfica, siempre a la mano</p>
+        </div>
+    </div>
+</header>
+
+<div class="contenido">
+
+    <div class="titulo-principal">
+        <h2>🎟️ Mis boletos 🎟️</h2>
+        <p>Consulta aquí el historial de boletos que has adquirido.</p>
+    </div>
+
+    <div class="resumen-usuario">
+        <h3>Hola, {{ request.user.username }}</h3>
+        <p>Aquí puedes revisar los boletos comprados en tu cuenta.</p>
+        <div class="total">
+            Total de boletos: {{ boletos|length }}
+        </div>
+    </div>
+
+    {% if boletos %}
+        <div class="lista-boletos">
+
+            {% for boleto in boletos %}
+                <div class="boleto-card">
+
+                    <div class="boleto-top">
+                        <div class="ticket-icono">🎟️</div>
+                        <div class="boleto-numero">
+                            Boleto #{{ boleto.id }}
+                        </div>
+                    </div>
+
+                    <div class="pelicula">
+                        {{ boleto.funcion.pelicula.titulo }}
+                    </div>
+
+                    <div class="dato">
+                        <strong>Sala:</strong>
+                        {{ boleto.funcion.sala.nombre }}
+                    </div>
+
+                    <div class="dato">
+                        <strong>Fecha de función:</strong>
+                        {{ boleto.funcion.fecha|date:"d/m/Y" }}
+                    </div>
+
+                    <div class="dato">
+                        <strong>Horario:</strong>
+                        {{ boleto.funcion.hora|time:"H:i" }}
+                    </div>
+
+                    <div class="asiento-box">
+                        Asiento: {{ boleto.asiento.numero }}
+                    </div>
+
+                    <div class="dato">
+                        <strong>Fecha de compra:</strong>
+                        {{ boleto.fecha_compra|date:"d/m/Y H:i" }}
+                    </div>
+
+                    <div class="estado">
+                        Compra confirmada
+                    </div>
+
+                    {% if boleto.pago %}
+                        <div class="referencia">
+                            <strong>Referencia de pago:</strong>
+                            {{ boleto.pago.referencia }}
+                        </div>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+
+        </div>
+    {% else %}
+        <div class="sin-boletos">
+            <h3>No tienes boletos registrados</h3>
+            <p>
+                Cuando realices una compra, aquí aparecerán tus boletos.
+            </p>
+            <a href="{% url 'inicio' %}" class="boton">
+                Ir a cartelera
+            </a>
+        </div>
+    {% endif %}
+
+    <div class="acciones">
+        <a href="{% url 'inicio' %}" class="boton">
+            Volver a cartelera
+        </a>
+    </div>
+
+</div>
+
+<footer>
+    <h3>MOONLIGHT CINEMA</h3>
+    <p>La magia del cine comienza aquí.</p>
+</footer>
+
+</body>
+</html>

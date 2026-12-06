@@ -1,0 +1,970 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dulcería | MOONLIGHT CINEMA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #050b19;
+            color: white;
+        }
+
+        button {
+            border-radius: 0 !important;
+        }
+
+        header {
+            background: linear-gradient(120deg, #030817, #101b35, #030817);
+            text-align: center;
+            padding: 25px 15px;
+            border-bottom: 2px solid #bd873d;
+        }
+
+        header h1 {
+            margin: 0;
+            font-family: Georgia, serif;
+            font-size: 42px;
+            letter-spacing: 5px;
+            color: #f5e5c4;
+        }
+
+        header p {
+            color: #d4b77e;
+            margin-bottom: 0;
+        }
+
+        nav {
+            background: #091225;
+            padding: 17px;
+            text-align: center;
+            border-bottom: 1px solid #34415b;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 17px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            color: #e7b65e;
+        }
+
+        .contenedor {
+            width: 92%;
+            max-width: 1450px;
+            margin: 35px auto;
+        }
+
+        /* TITULO */
+
+        .titulo-dulceria {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .titulo-dulceria h2 {
+            font-size: 42px;
+            font-weight: bold;
+            color: #f3d49b;
+            margin-bottom: 10px;
+        }
+
+        .titulo-dulceria p {
+            color: #d0d5df;
+            font-size: 17px;
+        }
+
+        /* CARRITO */
+
+        .barra-carrito {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 25px;
+        }
+
+        .boton-carrito {
+            background: linear-gradient(#a91525, #650812);
+            color: white;
+            border: 2px solid #d8a04e;
+            padding: 13px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .boton-carrito:hover {
+            background: #c51d2e;
+        }
+
+        .panel-carrito {
+            display: none;
+            background: #101c33;
+            border: 2px solid #bd934f;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .panel-carrito.abierto {
+            display: block;
+        }
+
+        .panel-carrito h2 {
+            color: #f3d49b;
+            text-align: center;
+        }
+
+        .elemento-carrito {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 13px;
+            border-bottom: 1px solid #394761;
+        }
+
+        .controles-carrito {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .controles-carrito button {
+            background: #263750;
+            border: 1px solid #bd934f;
+            color: white;
+            padding: 6px 10px;
+            cursor: pointer;
+        }
+
+        .eliminar {
+            background: #8b0714 !important;
+        }
+
+        .total-carrito {
+            text-align: right;
+            font-size: 24px;
+            color: #f3d49b;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        .nota-carrito {
+            color: #cbd2df;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .vaciar {
+            background: #8b0714;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .boton-comprar {
+            width: 100%;
+            margin-top: 15px;
+            padding: 15px;
+            background: linear-gradient(#e52232, #8b0714);
+            border: 1px solid #ff6b6b;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .boton-comprar:hover {
+            background: #ff273c;
+        }
+
+        .boton-comprar:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        /* PRODUCTOS */
+
+        .productos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .producto {
+            background: linear-gradient(145deg, #101c33, #050b19);
+            border: 2px solid #b78b4b;
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.5);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .producto:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 25px rgba(198,145,65,0.25);
+        }
+
+        .producto img {
+            width: 100%;
+            height: 220px;
+            object-fit: contain;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+
+        .producto h3 {
+            font-size: 24px;
+            margin: 8px 0;
+            color: white;
+        }
+
+        .categoria {
+            color: #e4b96f;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .descripcion {
+            color: #d4d8e0;
+            min-height: 38px;
+        }
+
+        .precio {
+            display: inline-block;
+            background: linear-gradient(#c51d2e, #760914);
+            border: 1px solid #ef7777;
+            border-radius: 25px;
+            padding: 9px 28px;
+            font-size: 25px;
+            font-weight: bold;
+            margin: 8px 0 15px;
+        }
+
+        /* CANTIDADES */
+
+        .cantidad {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 17px;
+        }
+
+        .cantidad button {
+            width: 43px;
+            height: 38px;
+            background: #29364d;
+            color: white;
+            border: 1px solid #718096;
+            font-size: 22px;
+            cursor: pointer;
+        }
+
+        .cantidad button:hover {
+            background: #40516d;
+        }
+
+        .cantidad input {
+            width: 55px;
+            height: 38px;
+            text-align: center;
+            font-size: 17px;
+            font-weight: bold;
+            border: none;
+        }
+
+        /* AGREGAR */
+
+        .agregar {
+            width: 100%;
+            background: linear-gradient(#e52232, #8b0714);
+            border: 1px solid #ff6b6b;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            padding: 14px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .agregar:hover {
+            background: #ff273c;
+            box-shadow: 0 0 15px rgba(255,40,60,0.5);
+        }
+
+        .agotado {
+            color: #ff8d8d;
+            margin: 10px 0;
+        }
+
+        .sin-productos {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 50px;
+            background: #101c33;
+            border-radius: 15px;
+        }
+
+        /* PIE DE PAGINA */
+
+        footer {
+            background: #020713;
+            border-top: 1px solid #bd934f;
+            color: #d4b77e;
+            text-align: center;
+            padding: 25px;
+            margin-top: 50px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .productos {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 29px;
+            }
+
+            nav a {
+                margin: 8px;
+            }
+
+            .productos {
+                grid-template-columns: 1fr;
+            }
+
+            .titulo-dulceria h2 {
+                font-size: 32px;
+            }
+
+            .elemento-carrito {
+                flex-wrap: wrap;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>MOONLIGHT CINEMA</h1>
+    <p>Vive la experiencia completa del cine</p>
+</header>
+
+<nav>
+
+    <a href="{% url 'inicio' %}">Inicio</a>
+    <a href="{% url 'inicio' %}">Cartelera</a>
+
+    {% if request.user.is_authenticated %}
+        <a href="{% url 'mis_boletos' %}">Boletos</a>
+    {% else %}
+        <a href="{% url 'iniciar_sesion' %}">Boletos</a>
+    {% endif %}
+
+    <a href="{% url 'dulceria' %}">Dulcería</a>
+    <a href="/admin/">Administración</a>
+
+</nav>
+
+<main class="contenedor">
+
+    <section class="titulo-dulceria">
+
+        <h2>Dulcería</h2>
+
+        <p>
+            Disfruta tus películas favoritas con nuestros
+            snacks y combos del cine.
+        </p>
+
+    </section>
+
+    <div class="barra-carrito">
+
+        <button class="boton-carrito" id="abrirCarrito" type="button">
+            Carrito (<span id="contadorCarrito">0</span>)
+        </button>
+
+    </div>
+
+    <!-- PANEL DEL CARRITO -->
+
+    <section class="panel-carrito" id="panelCarrito">
+
+        <h2>Tu carrito de compras</h2>
+
+        <div id="listaCarrito"></div>
+
+        <div class="total-carrito">
+            Total: <span id="totalCarrito">$0.00</span>
+        </div>
+
+        <p class="nota-carrito">
+            Revisa tus productos y continúa para completar tu compra.
+        </p>
+
+        <button class="vaciar" id="vaciarCarrito" type="button">
+            Vaciar carrito
+        </button>
+
+        <!-- FORMULARIO PARA COMPRAR -->
+
+        <form method="POST"
+              action="{% url 'iniciar_compra_dulceria' %}"
+              id="formComprar">
+
+            {% csrf_token %}
+
+            <input
+                type="hidden"
+                name="carrito"
+                id="carritoCompra"
+            >
+
+            <button
+                type="submit"
+                class="boton-comprar"
+                id="btnComprar"
+                disabled
+            >
+                COMPRAR AHORA
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- LISTADO DE PRODUCTOS -->
+
+    <section class="productos">
+
+        {% for producto in productos %}
+
+            <article class="producto">
+
+                {% if producto.imagen %}
+
+                    <img
+                        src="{{ producto.imagen.url }}"
+                        alt="{{ producto.nombre }}"
+                        loading="lazy"
+                    >
+
+                {% else %}
+
+                    <div style="height:220px; display:grid; place-items:center;">
+                        <span style="font-size:70px;">🍿</span>
+                    </div>
+
+                {% endif %}
+
+                <div class="categoria">
+                    {{ producto.categoria }}
+                </div>
+
+                <h3>{{ producto.nombre }}</h3>
+
+                <p class="descripcion">
+                    {{ producto.descripcion }}
+                </p>
+
+                <div class="precio">
+                    ${{ producto.precio|floatformat:2 }}
+                </div>
+
+                {% if producto.existencia > 0 %}
+
+                    <div class="cantidad">
+
+                        <button type="button" class="restar">
+                            −
+                        </button>
+
+                        <input
+                            type="number"
+                            class="cantidad-input"
+                            value="1"
+                            min="1"
+                            max="{{ producto.existencia }}"
+                        >
+
+                        <button type="button" class="sumar">
+                            +
+                        </button>
+
+                    </div>
+
+                    <button
+                        type="button"
+                        class="agregar"
+                        data-id="{{ producto.id }}"
+                        data-nombre="{{ producto.nombre }}"
+                        data-precio="{{ producto.precio }}"
+                        data-imagen="{% if producto.imagen %}{{ producto.imagen.url }}{% endif %}"
+                        data-stock="{{ producto.existencia }}"
+                    >
+                        Agregar al carrito
+                    </button>
+
+                {% else %}
+
+                    <p class="agotado">
+                        Producto agotado
+                    </p>
+
+                {% endif %}
+
+            </article>
+
+        {% empty %}
+
+            <div class="sin-productos">
+                <h2>No hay productos disponibles</h2>
+                <p>
+                    Próximamente tendremos productos en nuestra dulcería.
+                </p>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+<footer>
+    <h3>MOONLIGHT CINEMA</h3>
+    <p>La magia del cine comienza aquí.</p>
+</footer>
+
+
+<script>
+
+    // ====================================
+    // CARRITO DE COMPRAS
+    // ====================================
+
+    let carrito = {};
+
+    try {
+
+        carrito = JSON.parse(
+            localStorage.getItem('moonlightCarrito') || '{}'
+        );
+
+        if (!carrito || typeof carrito !== 'object' || Array.isArray(carrito)) {
+            carrito = {};
+        }
+
+    } catch (error) {
+
+        carrito = {};
+
+    }
+
+
+    // ELEMENTOS HTML
+
+    const formatoMoneda = new Intl.NumberFormat('es-MX', {
+        style: 'currency',
+        currency: 'MXN'
+    });
+
+    const panelCarrito = document.getElementById('panelCarrito');
+
+    const formularioCompra =
+        document.getElementById('formComprar');
+
+    const campoCarritoCompra =
+        document.getElementById('carritoCompra');
+
+    const botonComprar =
+        document.getElementById('btnComprar');
+
+
+    // ====================================
+    // AUMENTAR Y DISMINUIR CANTIDADES
+    // ====================================
+
+    document.querySelectorAll('.producto').forEach(producto => {
+
+        const input = producto.querySelector('.cantidad-input');
+
+        if (!input) return;
+
+        producto.querySelector('.sumar').addEventListener('click', () => {
+
+            input.value = Math.min(
+                Number(input.value) + 1,
+                Number(input.max)
+            );
+
+        });
+
+
+        producto.querySelector('.restar').addEventListener('click', () => {
+
+            input.value = Math.max(
+                1,
+                Number(input.value) - 1
+            );
+
+        });
+
+
+        input.addEventListener('change', () => {
+
+            let cantidad = parseInt(input.value) || 1;
+
+            cantidad = Math.max(
+                1,
+                Math.min(cantidad, Number(input.max))
+            );
+
+            input.value = cantidad;
+
+        });
+
+    });
+
+
+    // ====================================
+    // AGREGAR PRODUCTOS
+    // ====================================
+
+    document.querySelectorAll('.agregar').forEach(boton => {
+
+        boton.addEventListener('click', () => {
+
+            const tarjeta = boton.closest('.producto');
+
+            const input = tarjeta.querySelector('.cantidad-input');
+
+            const id = boton.dataset.id;
+
+            const cantidad = Number(input.value);
+
+            const stock = Number(boton.dataset.stock);
+
+            const cantidadActual = carrito[id]
+                ? carrito[id].cantidad
+                : 0;
+
+
+            if (!Number.isInteger(cantidad) || cantidad < 1) {
+
+                alert('Selecciona una cantidad válida.');
+
+                return;
+
+            }
+
+
+            if (cantidadActual + cantidad > stock) {
+
+                alert('No hay suficiente existencia de este producto.');
+
+                return;
+
+            }
+
+
+            if (carrito[id]) {
+
+                carrito[id].cantidad += cantidad;
+
+                carrito[id].stock = stock;
+
+            } else {
+
+                carrito[id] = {
+
+                    id: id,
+
+                    nombre: boton.dataset.nombre,
+
+                    precio: Number(boton.dataset.precio),
+
+                    imagen: boton.dataset.imagen,
+
+                    cantidad: cantidad,
+
+                    stock: stock
+
+                };
+
+            }
+
+
+            guardarCarrito();
+
+            renderizarCarrito();
+
+            alert('¡Producto agregado al carrito!');
+
+            input.value = 1;
+
+        });
+
+    });
+
+
+    // ====================================
+    // GUARDAR CARRITO
+    // ====================================
+
+    function guardarCarrito() {
+
+        localStorage.setItem(
+            'moonlightCarrito',
+            JSON.stringify(carrito)
+        );
+
+    }
+
+
+    // ====================================
+    // MOSTRAR CARRITO
+    // ====================================
+
+    function renderizarCarrito() {
+
+        const lista = document.getElementById('listaCarrito');
+
+        lista.innerHTML = '';
+
+        let total = 0;
+
+        let cantidadTotal = 0;
+
+
+        Object.values(carrito).forEach(producto => {
+
+            const subtotal = producto.precio * producto.cantidad;
+
+            total += subtotal;
+
+            cantidadTotal += producto.cantidad;
+
+
+            const fila = document.createElement('div');
+
+            fila.className = 'elemento-carrito';
+
+
+            const nombre = document.createElement('span');
+
+            nombre.textContent =
+                producto.nombre + ' - ' +
+                formatoMoneda.format(subtotal);
+
+
+            const controles = document.createElement('div');
+
+            controles.className = 'controles-carrito';
+
+
+            // RESTAR
+
+            const menos = document.createElement('button');
+
+            menos.type = 'button';
+
+            menos.textContent = '−';
+
+            menos.addEventListener('click', () => {
+
+                modificarCantidad(producto.id, -1);
+
+            });
+
+
+            // CANTIDAD
+
+            const numero = document.createElement('span');
+
+            numero.textContent = producto.cantidad;
+
+
+            // SUMAR
+
+            const mas = document.createElement('button');
+
+            mas.type = 'button';
+
+            mas.textContent = '+';
+
+            mas.addEventListener('click', () => {
+
+                modificarCantidad(producto.id, 1);
+
+            });
+
+
+            // ELIMINAR
+
+            const eliminar = document.createElement('button');
+
+            eliminar.type = 'button';
+
+            eliminar.className = 'eliminar';
+
+            eliminar.textContent = 'Eliminar';
+
+            eliminar.addEventListener('click', () => {
+
+                delete carrito[producto.id];
+
+                guardarCarrito();
+
+                renderizarCarrito();
+
+            });
+
+
+            controles.append(menos, numero, mas, eliminar);
+
+            fila.append(nombre, controles);
+
+            lista.appendChild(fila);
+
+        });
+
+
+        if (cantidadTotal === 0) {
+
+            lista.textContent = 'Tu carrito está vacío.';
+
+        }
+
+
+        document.getElementById('contadorCarrito').textContent =
+            cantidadTotal;
+
+        document.getElementById('totalCarrito').textContent =
+            formatoMoneda.format(total);
+
+
+        // ACTUALIZAR BOTON DE COMPRA
+
+        botonComprar.disabled =
+            Object.keys(carrito).length === 0;
+
+    }
+
+
+    // ====================================
+    // MODIFICAR CANTIDAD DEL CARRITO
+    // ====================================
+
+    function modificarCantidad(id, cambio) {
+
+        if (!carrito[id]) return;
+
+        const nuevaCantidad = carrito[id].cantidad + cambio;
+
+
+        if (nuevaCantidad <= 0) {
+
+            delete carrito[id];
+
+        } else if (nuevaCantidad <= carrito[id].stock) {
+
+            carrito[id].cantidad = nuevaCantidad;
+
+        } else {
+
+            alert('No hay más existencias disponibles.');
+
+        }
+
+
+        guardarCarrito();
+
+        renderizarCarrito();
+
+    }
+
+
+    // ====================================
+    // ABRIR Y CERRAR CARRITO
+    // ====================================
+
+    document.getElementById('abrirCarrito').addEventListener('click', () => {
+
+        panelCarrito.classList.toggle('abierto');
+
+    });
+
+
+    // ====================================
+    // VACIAR CARRITO
+    // ====================================
+
+    document.getElementById('vaciarCarrito').addEventListener('click', () => {
+
+        if (confirm('¿Deseas eliminar todos los productos del carrito?')) {
+
+            carrito = {};
+
+            guardarCarrito();
+
+            renderizarCarrito();
+
+        }
+
+    });
+
+
+    // ====================================
+    // ENVIAR CARRITO A DJANGO
+    // ====================================
+
+    formularioCompra.addEventListener('submit', function(event) {
+
+        if (Object.keys(carrito).length === 0) {
+
+            event.preventDefault();
+
+            alert('Tu carrito está vacío.');
+
+            return;
+
+        }
+
+        campoCarritoCompra.value = JSON.stringify(carrito);
+
+    });
+
+
+    // ====================================
+    // INICIALIZAR CARRITO
+    // ====================================
+
+    renderizarCarrito();
+
+</script>
+
+</body>
+</html>

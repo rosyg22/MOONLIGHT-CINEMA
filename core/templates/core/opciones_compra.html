@@ -1,0 +1,402 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MOONLIGHT CINEMA | Continuar compra</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #050b19;
+            color: #ffffff;
+        }
+
+        /* ENCABEZADO */
+
+        header {
+            background: linear-gradient(120deg, #030817, #101b35, #030817);
+            border-bottom: 2px solid #bd873d;
+            padding: 25px 20px;
+        }
+
+        .encabezado-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            text-align: center;
+        }
+
+        .logo-cinema {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+        }
+
+        .texto-header h1 {
+            margin: 0;
+            font-size: 42px;
+            color: #f5e5c4;
+            letter-spacing: 2px;
+        }
+
+        .texto-header p {
+            margin-top: 12px;
+            color: #d4b77e;
+            font-size: 16px;
+        }
+
+        /* CONTENIDO */
+
+        .contenido {
+            width: 92%;
+            max-width: 1200px;
+            margin: 45px auto 60px;
+        }
+
+        .titulo-principal {
+            text-align: center;
+            color: #f3d49b;
+            font-size: 36px;
+            margin-bottom: 35px;
+        }
+
+        /* RESUMEN */
+
+        .resumen {
+            background: linear-gradient(145deg, #101c33, #080f20);
+            border: 2px solid #b78b4b;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            padding: 32px;
+            text-align: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        .resumen h2 {
+            color: #f3d49b;
+            font-size: 27px;
+            margin-top: 0;
+            margin-bottom: 25px;
+        }
+
+        .resumen p {
+            margin: 16px 0;
+            font-size: 17px;
+            color: #e1e6ee;
+        }
+
+        .resumen strong {
+            color: #f3d49b;
+        }
+
+        .total {
+            border-top: 1px solid #b78b4b;
+            padding-top: 22px;
+            margin-top: 25px;
+            font-size: 27px;
+            font-weight: bold;
+            color: #f5e5c4;
+        }
+
+        /* TARJETAS */
+
+        .tarjetas {
+            display: flex;
+            justify-content: center;
+            align-items: stretch;
+            gap: 25px;
+            flex-wrap: wrap;
+            margin-top: 35px;
+        }
+
+        .tarjeta {
+            width: 300px;
+            background: linear-gradient(145deg, #101c33, #080f20);
+            border: 2px solid #b78b4b;
+            padding: 30px 23px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+            transition: 0.3s;
+        }
+
+        .tarjeta:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(198,145,65,0.25);
+        }
+
+        .tarjeta h3 {
+            color: #f5e5c4;
+            font-size: 25px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .tarjeta p {
+            color: #d6dbe4;
+            font-size: 16px;
+            line-height: 1.6;
+            min-height: 100px;
+        }
+
+        /* TODOS LOS BOTONES */
+
+        .boton-opcion,
+        .volver a {
+            display: inline-block;
+            background: linear-gradient(#e52232, #8b0714);
+            color: white;
+            text-decoration: none;
+            padding: 13px 18px;
+            font-size: 15px;
+            font-weight: bold;
+            border: 1px solid #ff6b6b;
+            border-radius: 0;
+            cursor: pointer;
+            transition: 0.3s;
+            text-align: center;
+        }
+
+        .boton-opcion {
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .boton-opcion:hover,
+        .volver a:hover {
+            background: #ff273c;
+            box-shadow: 0 0 14px rgba(255,40,60,0.35);
+        }
+
+        /* VOLVER */
+
+        .volver {
+            text-align: center;
+            margin-top: 45px;
+        }
+
+        .volver a {
+            min-width: 220px;
+        }
+
+        /* PIE DE PÁGINA */
+
+        footer {
+            background: #020713;
+            border-top: 2px solid #bd873d;
+            text-align: center;
+            padding: 25px;
+            margin-top: 55px;
+        }
+
+        footer h3 {
+            color: #f5e5c4;
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+
+        footer p {
+            color: #d4b77e;
+            font-size: 14px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .tarjeta {
+                width: 100%;
+                max-width: 380px;
+            }
+
+            .titulo-principal {
+                font-size: 30px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .encabezado-logo {
+                flex-direction: column;
+            }
+
+            .logo-cinema {
+                width: 80px;
+                height: 80px;
+            }
+
+            .texto-header h1 {
+                font-size: 29px;
+            }
+
+            .titulo-principal {
+                font-size: 26px;
+            }
+
+            .resumen {
+                padding: 22px 15px;
+            }
+
+            .resumen p {
+                font-size: 15px;
+            }
+
+            .tarjeta {
+                max-width: 100%;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="encabezado-logo">
+
+        <img
+            src="{% static 'core/img/LOGOTIPO.png' %}"
+            alt="Logotipo MOONLIGHT CINEMA"
+            class="logo-cinema"
+        >
+
+        <div class="texto-header">
+            <h1>MOONLIGHT CINEMA</h1>
+            <p>Elige cómo deseas continuar con tu compra</p>
+        </div>
+
+    </div>
+</header>
+
+<div class="contenido">
+
+    <h1 class="titulo-principal">
+        ¿Cómo deseas continuar?
+    </h1>
+
+    <!-- RESUMEN DE COMPRA -->
+
+    <div class="resumen">
+
+        <h2>Resumen de tu selección</h2>
+
+        <p>
+            <strong>Película:</strong>
+            {{ funcion.pelicula.titulo }}
+        </p>
+
+        <p>
+            <strong>Sala:</strong>
+            {{ funcion.sala.nombre }}
+        </p>
+
+        <p>
+            <strong>Fecha:</strong>
+            {{ funcion.fecha|date:"d/m/Y" }}
+        </p>
+
+        <p>
+            <strong>Hora:</strong>
+            {{ funcion.hora|time:"H:i" }}
+        </p>
+
+        <p>
+            <strong>Asientos:</strong>
+            {{ asientos_nombres|join:", " }}
+        </p>
+
+        <div class="total">
+            Total a pagar: ${{ total }}
+        </div>
+
+    </div>
+
+    <!-- OPCIONES DE COMPRA -->
+
+    <div class="tarjetas">
+
+        <div class="tarjeta">
+
+            <h3>Iniciar sesión</h3>
+
+            <p>
+                Si ya tienes una cuenta, inicia sesión para continuar
+                con la compra de tus boletos y consultar tu historial.
+            </p>
+
+            <a
+                href="{% url 'iniciar_sesion' %}"
+                class="boton-opcion"
+            >
+                Iniciar sesión
+            </a>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <h3>Crear cuenta</h3>
+
+            <p>
+                Regístrate como nuevo cliente para guardar tus compras
+                y consultar tus boletos cuando lo necesites.
+            </p>
+
+            <a
+                href="{% url 'registro' %}"
+                class="boton-opcion"
+            >
+                Registrarme
+            </a>
+
+        </div>
+
+        <div class="tarjeta">
+
+            <h3>Comprar como invitado</h3>
+
+            <p>
+                Continúa sin crear una cuenta y proporciona tus datos
+                para completar la compra de tus boletos.
+            </p>
+
+            <a
+                href="{% url 'compra_invitado' %}"
+                class="boton-opcion"
+            >
+                Continuar como invitado
+            </a>
+
+        </div>
+
+    </div>
+
+    <!-- REGRESAR -->
+
+    <div class="volver">
+
+        <a href="{% url 'inicio' %}">
+            Volver a cartelera
+        </a>
+
+    </div>
+
+</div>
+
+<footer>
+
+    <h3>MOONLIGHT CINEMA</h3>
+
+    <p>La magia del cine comienza aquí.</p>
+
+</footer>
+
+</body>
+</html>

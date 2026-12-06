@@ -1,0 +1,436 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MOONLIGHT CINEMA | Crear cuenta</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #050b19;
+            color: white;
+        }
+
+        header {
+            background: linear-gradient(120deg, #030817, #101b35, #030817);
+            border-bottom: 2px solid #bd873d;
+            padding: 25px 20px;
+        }
+
+        .encabezado-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            text-align: center;
+        }
+
+        .logo-cinema {
+            width: 95px;
+            height: 95px;
+            object-fit: contain;
+        }
+
+        .texto-header h1 {
+            margin: 0;
+            font-size: 40px;
+            color: #f5e5c4;
+            letter-spacing: 2px;
+        }
+
+        .texto-header p {
+            margin-top: 10px;
+            color: #d4b77e;
+            font-size: 16px;
+        }
+
+        .contenido {
+            width: 92%;
+            max-width: 550px;
+            margin: 45px auto 60px;
+        }
+
+        .contenedor {
+            background: linear-gradient(145deg, #101c33, #080f20);
+            border: 2px solid #b78b4b;
+            padding: 35px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+        }
+
+        h2 {
+            text-align: center;
+            color: #f3d49b;
+            font-size: 30px;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+
+        .descripcion {
+            text-align: center;
+            color: #d6dbe4;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .seccion-titulo {
+            color: #f3d49b;
+            font-size: 17px;
+            margin-top: 28px;
+            padding-bottom: 9px;
+            border-bottom: 1px solid #69542f;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 19px;
+            margin-bottom: 9px;
+            color: #f3d49b;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            background: #080f20;
+            border: 1px solid #8f7040;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            border-radius: 0;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #f3d49b;
+            box-shadow: 0 0 7px rgba(243,212,155,0.2);
+        }
+
+        input::placeholder {
+            color: #8993a5;
+        }
+
+        input[type="date"] {
+            color-scheme: dark;
+        }
+
+        .ayuda {
+            color: #b9c1d0;
+            font-size: 12px;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        .ayuda ul {
+            padding-left: 20px;
+        }
+
+        .error {
+            color: #ffd1d1;
+            background: #54151c;
+            border: 1px solid #e35a65;
+            padding: 10px;
+            margin-top: 9px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .error ul {
+            margin: 5px 0;
+            padding-left: 20px;
+        }
+
+        .nota {
+            color: #d4b77e;
+            font-size: 13px;
+            margin-top: 10px;
+            line-height: 1.5;
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin-top: 30px;
+            background: linear-gradient(#e52232, #8b0714);
+            color: white;
+            border: 1px solid #ff6b6b;
+            border-radius: 0;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #ff273c;
+            box-shadow: 0 0 14px rgba(255,40,60,0.35);
+        }
+
+        .enlaces {
+            text-align: center;
+            margin-top: 30px;
+            border-top: 1px solid #69542f;
+            padding-top: 20px;
+        }
+
+        .enlaces p {
+            color: #d6dbe4;
+        }
+
+        .enlaces a {
+            display: inline-block;
+            color: #f3d49b;
+            margin-top: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .enlaces a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        footer {
+            background: #020713;
+            border-top: 2px solid #bd873d;
+            color: #d4b77e;
+            text-align: center;
+            padding: 22px;
+        }
+
+        footer h3 {
+            color: #f5e5c4;
+            letter-spacing: 2px;
+        }
+
+        @media (max-width: 600px) {
+
+            .encabezado-logo {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .logo-cinema {
+                width: 75px;
+                height: 75px;
+            }
+
+            .texto-header h1 {
+                font-size: 28px;
+            }
+
+            .contenedor {
+                padding: 23px 18px;
+            }
+
+            h2 {
+                font-size: 25px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="encabezado-logo">
+
+        <img
+            src="{% static 'core/img/LOGOTIPO.png' %}"
+            alt="Logotipo MOONLIGHT CINEMA"
+            class="logo-cinema"
+        >
+
+        <div class="texto-header">
+
+            <h1>MOONLIGHT CINEMA</h1>
+
+            <p>Forma parte de nuestra experiencia cinematográfica</p>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="contenido">
+
+    <div class="contenedor">
+
+        <h2>Crear cuenta</h2>
+
+        <p class="descripcion">
+            Regístrate en MOONLIGHT CINEMA para disfrutar
+            de nuestros servicios y administrar tus compras.
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {% if formulario.non_field_errors %}
+                <div class="error">
+                    {{ formulario.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <div class="seccion-titulo">
+                Datos personales
+            </div>
+
+            <label for="{{ formulario.first_name.id_for_label }}">
+                Nombre(s):
+            </label>
+
+            {{ formulario.first_name }}
+
+            {% if formulario.first_name.errors %}
+                <div class="error">
+                    {{ formulario.first_name.errors }}
+                </div>
+            {% endif %}
+
+
+            <label for="{{ formulario.last_name.id_for_label }}">
+                Apellidos:
+            </label>
+
+            {{ formulario.last_name }}
+
+            {% if formulario.last_name.errors %}
+                <div class="error">
+                    {{ formulario.last_name.errors }}
+                </div>
+            {% endif %}
+
+
+            <label for="{{ formulario.email.id_for_label }}">
+                Correo electrónico:
+            </label>
+
+            {{ formulario.email }}
+
+            {% if formulario.email.errors %}
+                <div class="error">
+                    {{ formulario.email.errors }}
+                </div>
+            {% endif %}
+
+
+            <label for="{{ formulario.fecha_nacimiento.id_for_label }}">
+                Fecha de nacimiento:
+            </label>
+
+            {{ formulario.fecha_nacimiento }}
+
+            {% if formulario.fecha_nacimiento.errors %}
+                <div class="error">
+                    {{ formulario.fecha_nacimiento.errors }}
+                </div>
+            {% endif %}
+
+            <p class="nota">
+                Utilizaremos tus datos para identificar tu cuenta
+                y administrar tus compras.
+            </p>
+
+
+            <div class="seccion-titulo">
+                Datos de acceso
+            </div>
+
+            <label for="{{ formulario.username.id_for_label }}">
+                Nombre de usuario:
+            </label>
+
+            {{ formulario.username }}
+
+            {% if formulario.username.errors %}
+                <div class="error">
+                    {{ formulario.username.errors }}
+                </div>
+            {% endif %}
+
+
+            <label for="{{ formulario.password1.id_for_label }}">
+                Contraseña:
+            </label>
+
+            {{ formulario.password1 }}
+
+            {% if formulario.password1.help_text %}
+                <div class="ayuda">
+                    {{ formulario.password1.help_text }}
+                </div>
+            {% endif %}
+
+            {% if formulario.password1.errors %}
+                <div class="error">
+                    {{ formulario.password1.errors }}
+                </div>
+            {% endif %}
+
+
+            <label for="{{ formulario.password2.id_for_label }}">
+                Confirmar contraseña:
+            </label>
+
+            {{ formulario.password2 }}
+
+            {% if formulario.password2.errors %}
+                <div class="error">
+                    {{ formulario.password2.errors }}
+                </div>
+            {% endif %}
+
+
+            <button type="submit">
+                CREAR MI CUENTA
+            </button>
+
+        </form>
+
+        <div class="enlaces">
+
+            <p>¿Ya tienes una cuenta?</p>
+
+            <a href="{% url 'iniciar_sesion' %}">
+                Iniciar sesión
+            </a>
+
+            <br><br>
+
+            <a href="{% url 'inicio' %}">
+                Volver a cartelera
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+
+    <h3>MOONLIGHT CINEMA</h3>
+
+    <p>La magia del cine comienza aquí.</p>
+
+</footer>
+
+</body>
+</html>

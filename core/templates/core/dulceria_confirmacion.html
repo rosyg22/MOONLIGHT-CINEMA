@@ -1,0 +1,198 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compra exitosa | MOONLIGHT CINEMA</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #050b19;
+            color: white;
+        }
+
+        header {
+            background: linear-gradient(120deg, #030817, #101b35, #030817);
+            border-bottom: 2px solid #bd873d;
+            padding: 22px;
+        }
+
+        .encabezado {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            text-align: center;
+        }
+
+        .encabezado img {
+            width: 85px;
+            height: 85px;
+            object-fit: contain;
+        }
+
+        h1 { color: #f5e5c4; margin: 0; }
+
+        .subtitulo { color: #d4b77e; }
+
+        .contenedor {
+            width: 92%;
+            max-width: 700px;
+            margin: 40px auto;
+        }
+
+        .panel {
+            background: linear-gradient(145deg, #101c33, #080f20);
+            border: 2px solid #b78b4b;
+            padding: 30px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #f3d49b;
+        }
+
+        .exito {
+            text-align: center;
+            color: #b8e5b8;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .dato {
+            padding: 12px 0;
+            border-bottom: 1px solid #394761;
+        }
+
+        .dato strong { color: #f3d49b; }
+
+        .total {
+            text-align: right;
+            color: #f3d49b;
+            font-size: 26px;
+            font-weight: bold;
+            margin-top: 25px;
+        }
+
+        .boton {
+            display: block;
+            text-align: center;
+            background: linear-gradient(#e52232, #8b0714);
+            border: 1px solid #ff6b6b;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 14px;
+            margin-top: 25px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #d4b77e;
+            border-top: 1px solid #bd873d;
+        }
+
+        @media(max-width: 550px) {
+            .encabezado { flex-direction: column; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="encabezado">
+        <img src="{% static 'core/img/LOGOTIPO.png' %}"
+             alt="MOONLIGHT CINEMA">
+        <div>
+            <h1>MOONLIGHT CINEMA</h1>
+            <p class="subtitulo">Gracias por tu compra</p>
+        </div>
+    </div>
+</header>
+
+<main class="contenedor">
+
+    <div class="panel">
+
+        <h2>¡Compra realizada con éxito!</h2>
+
+        <p class="exito">
+            Tu compra de dulcería ha sido registrada.
+        </p>
+
+        <div class="dato">
+            <strong>Cliente:</strong>
+            {{ cliente.nombre }}
+        </div>
+
+        <div class="dato">
+            <strong>Correo:</strong>
+            {{ cliente.correo }}
+        </div>
+
+        <div class="dato">
+            <strong>Referencia de pago:</strong>
+            {{ pago.referencia }}
+        </div>
+
+        <div class="dato">
+            <strong>Estado:</strong>
+            {{ pago.get_estado_display }}
+        </div>
+
+        <h2>Productos comprados</h2>
+
+        {% for venta in ventas %}
+            <div class="dato">
+                <strong>{{ venta.nombre }}</strong>
+                <br>
+                Cantidad: {{ venta.cantidad }}
+                <br>
+                Subtotal: ${{ venta.subtotal|floatformat:2 }}
+            </div>
+        {% endfor %}
+
+        <div class="total">
+            Total pagado: ${{ total|floatformat:2 }}
+        </div>
+
+        <a href="{% url 'dulceria' %}" class="boton">
+            VOLVER A DULCERÍA
+        </a>
+
+        <a href="{% url 'inicio' %}" class="boton">
+            VOLVER AL INICIO
+        </a>
+
+    </div>
+
+</main>
+
+<footer>
+    MOONLIGHT CINEMA
+    <p>La magia del cine comienza aquí.</p>
+</footer>
+
+</footer>
+
+<!-- LIMPIAR CARRITO DESPUÉS DE UNA COMPRA EXITOSA -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    // Eliminar productos guardados en el navegador
+    localStorage.removeItem("moonlightCarrito");
+
+});
+</script>
+
+</body>
+</html>
+

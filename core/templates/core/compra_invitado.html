@@ -1,0 +1,546 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MOONLIGHT CINEMA | Compra como invitado</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #050b19;
+            color: white;
+        }
+
+        /* ENCABEZADO */
+
+        header {
+            background: linear-gradient(120deg, #030817, #101b35, #030817);
+            border-bottom: 2px solid #bd873d;
+            padding: 25px 20px;
+        }
+
+        .encabezado-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 22px;
+            text-align: center;
+        }
+
+        .logo-cinema {
+            width: 95px;
+            height: 95px;
+            object-fit: contain;
+        }
+
+        .texto-header h1 {
+            margin: 0;
+            font-size: 40px;
+            color: #f5e5c4;
+            letter-spacing: 2px;
+        }
+
+        .texto-header p {
+            color: #d4b77e;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        /* CONTENIDO */
+
+        .contenido {
+            width: 92%;
+            max-width: 850px;
+            margin: 40px auto 60px;
+        }
+
+        .titulo-principal {
+            text-align: center;
+            color: #f3d49b;
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+
+        .descripcion {
+            color: #d6dbe4;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        /* TARJETAS */
+
+        .panel {
+            background: linear-gradient(145deg, #101c33, #080f20);
+            border: 2px solid #b78b4b;
+            padding: 28px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.4);
+        }
+
+        .panel h2,
+        .panel h3 {
+            color: #f3d49b;
+            margin-top: 0;
+        }
+
+        .panel h2 {
+            text-align: center;
+            font-size: 25px;
+            margin-bottom: 25px;
+        }
+
+        .panel p {
+            color: #e1e6ee;
+            line-height: 1.6;
+            margin: 13px 0;
+        }
+
+        .panel strong {
+            color: #f3d49b;
+        }
+
+        .separador {
+            border: none;
+            border-top: 1px solid #69542f;
+            margin: 25px 0;
+        }
+
+        /* RESUMEN */
+
+        .total {
+            border-top: 1px solid #b78b4b;
+            padding-top: 20px;
+            margin-top: 22px;
+            text-align: center;
+            color: #f5e5c4;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        .asientos-lista {
+            color: #f5e5c4;
+            font-weight: bold;
+        }
+
+        /* FORMULARIO */
+
+        label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 8px;
+            color: #f3d49b;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            background: #080f20;
+            border: 1px solid #8f7040;
+            color: white;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            border-radius: 0;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #f3d49b;
+            box-shadow: 0 0 7px rgba(243,212,155,0.2);
+        }
+
+        input::placeholder {
+            color: #8993a5;
+        }
+
+        /* BOTONES */
+
+        .boton-principal {
+            display: block;
+            width: 100%;
+            margin-top: 28px;
+            padding: 15px;
+            background: linear-gradient(#e52232, #8b0714);
+            color: white;
+            border: 1px solid #ff6b6b;
+            border-radius: 0;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .boton-principal:hover {
+            background: #ff273c;
+            box-shadow: 0 0 14px rgba(255,40,60,0.35);
+        }
+
+        .volver {
+            display: block;
+            width: fit-content;
+            margin: 25px auto 0;
+            padding: 12px 25px;
+            background: #1b2942;
+            color: #f3d49b;
+            border: 1px solid #b78b4b;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 0;
+            font-weight: bold;
+        }
+
+        .volver:hover {
+            background: #34415b;
+        }
+
+        /* MENSAJES */
+
+        .error {
+            background: #54151c;
+            color: #ffd1d1;
+            border: 1px solid #e35a65;
+            padding: 14px;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .exito {
+            text-align: center;
+        }
+
+        .exito h2 {
+            color: #f3d49b;
+            font-size: 30px;
+        }
+
+        .exito .agradecimiento {
+            color: #e1e6ee;
+            font-size: 17px;
+        }
+
+        /* BOLETOS */
+
+        .boleto {
+            background: linear-gradient(120deg, #101c33, #080f20);
+            border: 1px solid #b78b4b;
+            border-left: 5px solid #c51d2e;
+            padding: 18px;
+            margin: 15px 0;
+            text-align: left;
+        }
+
+        .boleto h3 {
+            color: #f5e5c4;
+            margin-top: 0;
+        }
+
+        .boleto p {
+            margin: 8px 0;
+        }
+
+        /* PIE DE PAGINA */
+
+        footer {
+            background: #020713;
+            border-top: 2px solid #bd873d;
+            color: #d4b77e;
+            text-align: center;
+            padding: 22px;
+            margin-top: 45px;
+        }
+
+        footer h3 {
+            color: #f5e5c4;
+            letter-spacing: 2px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 600px) {
+
+            .encabezado-logo {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .logo-cinema {
+                width: 75px;
+                height: 75px;
+            }
+
+            .texto-header h1 {
+                font-size: 28px;
+            }
+
+            .titulo-principal {
+                font-size: 25px;
+            }
+
+            .panel {
+                padding: 20px 16px;
+            }
+
+            .total {
+                font-size: 23px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+
+    <div class="encabezado-logo">
+
+        <img
+            src="{% static 'core/img/LOGOTIPO.png' %}"
+            alt="Logotipo MOONLIGHT CINEMA"
+            class="logo-cinema"
+        >
+
+        <div class="texto-header">
+
+            <h1>MOONLIGHT CINEMA</h1>
+
+            <p>Completa tu experiencia cinematográfica</p>
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="contenido">
+
+    {% if compra_exitosa %}
+
+        <!-- CONFIRMACION DE COMPRA -->
+
+        <section class="panel exito">
+
+            <h2>¡Compra registrada!</h2>
+
+            <p class="agradecimiento">
+                Gracias por tu compra, {{ nombre }}.
+            </p>
+
+            <hr class="separador">
+
+            <h3>{{ funcion.pelicula.titulo }}</h3>
+
+            <p>
+                <strong>Fecha:</strong>
+                {{ funcion.fecha|date:"d/m/Y" }}
+            </p>
+
+            <p>
+                <strong>Hora:</strong>
+                {{ funcion.hora|time:"H:i" }}
+            </p>
+
+            <h3>Tus boletos</h3>
+
+            {% for boleto in boletos %}
+
+                <div class="boleto">
+
+                    <h3>BOLETO #{{ boleto.id }}</h3>
+
+                    <p>
+                        <strong>Película:</strong>
+                        {{ funcion.pelicula.titulo }}
+                    </p>
+
+                    <p>
+                        <strong>Asiento:</strong>
+                        {{ boleto.asiento.numero }}
+                    </p>
+
+                    <p>
+                        <strong>Fecha:</strong>
+                        {{ funcion.fecha|date:"d/m/Y" }}
+                    </p>
+
+                    <p>
+                        <strong>Hora:</strong>
+                        {{ funcion.hora|time:"H:i" }}
+                    </p>
+
+                </div>
+
+            {% endfor %}
+
+            <div class="total">
+                Total: ${{ total|floatformat:2 }}
+            </div>
+
+            <p>
+                Conserva los datos de tus boletos para presentarlos
+                al ingresar a la función.
+            </p>
+
+            <a href="/" class="volver">
+                Volver a cartelera
+            </a>
+
+        </section>
+
+    {% else %}
+
+        <!-- COMPRA COMO INVITADO -->
+
+        <h2 class="titulo-principal">
+            COMPRA COMO INVITADO
+        </h2>
+
+        <p class="descripcion">
+            Ingresa tus datos personales para completar tu compra.
+            No necesitas crear una cuenta.
+        </p>
+
+        <!-- RESUMEN DE COMPRA -->
+
+        <section class="panel">
+
+            <h2>Resumen de compra</h2>
+
+            <p>
+                <strong>Película:</strong>
+                {{ funcion.pelicula.titulo }}
+            </p>
+
+            <p>
+                <strong>Sala:</strong>
+                {{ funcion.sala.nombre }}
+            </p>
+
+            <p>
+                <strong>Fecha:</strong>
+                {{ funcion.fecha|date:"d/m/Y" }}
+            </p>
+
+            <p>
+                <strong>Hora:</strong>
+                {{ funcion.hora|time:"H:i" }}
+            </p>
+
+            <p>
+                <strong>Asientos:</strong>
+
+                <span class="asientos-lista">
+
+                    {% for asiento in asientos %}
+                        {{ asiento.numero }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+
+                </span>
+            </p>
+
+            <div class="total">
+                Total: ${{ total|floatformat:2 }}
+            </div>
+
+        </section>
+
+        <!-- DATOS DEL CLIENTE -->
+
+        <section class="panel">
+
+            <h2>Datos del cliente</h2>
+
+            <p>
+                Proporciona la siguiente información para registrar
+                correctamente tus boletos.
+            </p>
+
+            {% if error %}
+
+                <div class="error">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <label for="nombre">
+                    Nombre completo:
+                </label>
+
+                <input
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    maxlength="150"
+                    placeholder="Escribe tu nombre completo"
+                    required
+                >
+
+                <label for="correo">
+                    Correo electrónico:
+                </label>
+
+                <input
+                    type="email"
+                    id="correo"
+                    name="correo"
+                    placeholder="ejemplo@correo.com"
+                    required
+                >
+
+                <label for="telefono">
+                    Teléfono:
+                </label>
+
+                <input
+                    type="tel"
+                    id="telefono"
+                    name="telefono"
+                    maxlength="20"
+                    placeholder="Escribe tu número telefónico"
+                    required
+                >
+
+                <button type="submit" class="boton-principal">
+                    CONFIRMAR COMPRA
+                </button>
+
+            </form>
+
+        </section>
+
+        <a href="/" class="volver">
+            Volver a cartelera
+        </a>
+
+    {% endif %}
+
+</main>
+
+<footer>
+
+    <h3>MOONLIGHT CINEMA</h3>
+
+    <p>La magia del cine comienza aquí.</p>
+
+</footer>
+
+</body>
+</html>

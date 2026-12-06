@@ -1,0 +1,428 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MOONLIGHT CINEMA</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #050b19;
+        color: white;
+    }
+
+    /* ENCABEZADO Y LOGOTIPO */
+    header {
+        background: linear-gradient(120deg, #030817, #101b35, #030817);
+        text-align: center;
+        padding: 25px 20px;
+        border-bottom: 2px solid #bd873d;
+    }
+
+    .encabezado-logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 22px;
+        flex-wrap: wrap;
+    }
+
+    .logo-cinema {
+        width: 110px;
+        height: 110px;
+        object-fit: contain;
+    }
+
+    .texto-header {
+        text-align: left;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 42px;
+        color: #f5e5c4;
+        font-weight: bold;
+    }
+
+    header p {
+        margin-top: 18px;
+        font-size: 16px;
+        color: #e6d2a2;
+    }
+
+    /* MENÚ DE NAVEGACIÓN */
+    nav {
+        background-color: #1b1b1f;
+        padding: 16px;
+        text-align: center;
+        border-bottom: 1px solid #b78b4b;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin: 0 14px;
+        font-weight: bold;
+        display: inline-block;
+    }
+
+    nav a:hover {
+        color: #e0b15c;
+    }
+
+    .boton-acceso {
+        background: #f4f4f4;
+        color: #111 !important;
+        padding: 10px 16px;
+        font-weight: bold;
+    }
+
+    .boton-acceso:hover {
+        background: #c51d2e;
+        color: white !important;
+    }
+
+    /* CONTENIDO PRINCIPAL */
+    .contenido {
+        width: 92%;
+        max-width: 1450px;
+        margin: 35px auto;
+    }
+
+    .bienvenida {
+        text-align: center;
+        margin-bottom: 45px;
+    }
+
+    .bienvenida h2 {
+        font-size: 28px;
+        color: #f3d49b;
+        margin-bottom: 14px;
+    }
+
+    .bienvenida p {
+        color: #d6dbe4;
+        font-size: 17px;
+    }
+
+    .titulo-seccion {
+        font-size: 24px;
+        color: #f3d49b;
+        margin-bottom: 20px;
+    }
+
+    /* CARTELERA */
+    .peliculas {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+    }
+
+    .pelicula {
+        background: linear-gradient(145deg, #101c33, #050b19);
+        border: 2px solid #b78b4b;
+        border-radius: 18px;
+        padding: 18px;
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.5);
+        transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .pelicula:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(198, 145, 65, 0.25);
+    }
+
+    .pelicula img {
+        width: 100%;
+        height: 330px;
+        object-fit: cover;
+        border-radius: 12px;
+        margin-bottom: 14px;
+        border: 1px solid #2a3957;
+    }
+
+    .sin-imagen {
+        width: 100%;
+        height: 330px;
+        border-radius: 12px;
+        margin-bottom: 14px;
+        border: 1px solid #2a3957;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0d1628;
+        color: #d4b77e;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .pelicula h3 {
+        margin-top: 0;
+        font-size: 19px;
+        color: #ffffff;
+        min-height: 52px;
+    }
+
+    .pelicula p {
+        margin: 8px 0;
+        color: #e1e6ee;
+        line-height: 1.4;
+    }
+
+    .pelicula strong {
+        color: #f3d49b;
+    }
+
+    /* FUNCIONES */
+    .funcion {
+        background-color: rgba(255,255,255,0.06);
+        border: 1px solid #34415b;
+        padding: 12px;
+        margin-top: 12px;
+        border-radius: 10px;
+    }
+
+    .funcion p {
+        margin: 5px 0;
+        color: #f3f5f8;
+    }
+
+    .boton-asientos {
+        display: inline-block;
+        margin-top: 10px;
+        background: linear-gradient(#e52232, #8b0714);
+        color: white !important;
+        text-decoration: none;
+        padding: 10px 14px;
+        font-weight: bold;
+        border: 1px solid #ff6b6b;
+    }
+
+    .boton-asientos:hover {
+        background: #ff273c;
+    }
+
+    .sin-funciones {
+        color: #ffd1d1;
+        margin-top: 10px;
+    }
+
+    .sin-peliculas {
+        background: #101c33;
+        border: 2px solid #b78b4b;
+        padding: 30px;
+        text-align: center;
+        border-radius: 15px;
+    }
+
+    /* PIE DE PÁGINA */
+    footer {
+        background-color: #020713;
+        border-top: 1px solid #bd934f;
+        color: #d4b77e;
+        text-align: center;
+        padding: 22px;
+        margin-top: 50px;
+    }
+
+    /* ADAPTACIÓN A DIFERENTES PANTALLAS */
+    @media (max-width: 1200px) {
+        .peliculas {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    @media (max-width: 900px) {
+        .peliculas {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 600px) {
+        .encabezado-logo {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .logo-cinema {
+            width: 85px;
+            height: 85px;
+        }
+
+        .texto-header {
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 30px;
+        }
+
+        .peliculas {
+            grid-template-columns: 1fr;
+        }
+
+        nav a {
+            margin: 8px;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+
+<header>
+    <div class="encabezado-logo">
+
+        <img 
+            src="{% static 'core/img/LOGOTIPO.png' %}" 
+            alt="Logotipo Moonlight Cinema" 
+            class="logo-cinema"
+        >
+
+        <div class="texto-header">
+            <h1>MOONLIGHT CINEMA</h1>
+        
+<p>Donde cada historia cobra vida y cada momento se convierte en magia.</p>
+        </div>
+
+    </div>
+</header>
+
+<nav>
+
+    <a href="#">Cartelera</a>
+
+    <a href="#">Boletos</a>
+
+    <a href="{% url 'dulceria' %}">Dulcería</a>
+
+    {% if request.user.is_authenticated %}
+
+        <a href="{% url 'mis_boletos' %}">
+            Mis boletos
+        </a>
+
+        <a href="{% url 'cerrar_sesion' %}" class="boton-acceso">
+            Cerrar sesión
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'iniciar_sesion' %}" class="boton-acceso">
+            Iniciar sesión
+        </a>
+
+        <a href="{% url 'registro' %}">
+            Crear cuenta
+        </a>
+
+    {% endif %}
+
+    <a href="/admin/">Administración</a>
+
+</nav>
+
+<div class="contenido">
+
+    <div class="bienvenida">
+        <h2>Bienvenido a MOONLIGHT CINEMA</h2>
+        <p>
+            Consulta las películas disponibles, revisa sus datos
+            y selecciona la función que deseas.
+        </p>
+    </div>
+
+    <h2 class="titulo-seccion">Cartelera</h2>
+
+    <div class="peliculas">
+
+        {% for pelicula in peliculas %}
+            <div class="pelicula">
+
+                {% if pelicula.imagen %}
+                    <img src="{{ pelicula.imagen.url }}" alt="{{ pelicula.titulo }}">
+                {% else %}
+                    <div class="sin-imagen">
+                        Sin imagen
+                    </div>
+                {% endif %}
+
+                <h3>{{ pelicula.titulo }}</h3>
+
+                <p>
+                    <strong>Género:</strong>
+                    {{ pelicula.genero }}
+                </p>
+
+                <p>
+                    <strong>Duración:</strong>
+                    {{ pelicula.duracion }} minutos
+                </p>
+
+                <p>
+                    <strong>Clasificación:</strong>
+                    {{ pelicula.clasificacion }}
+                </p>
+
+                <h4 style="color:#f3d49b;">Funciones disponibles</h4>
+
+                {% for funcion in pelicula.funcion_set.all %}
+                    <div class="funcion">
+                        <p>
+                            <strong>Sala:</strong>
+                            {{ funcion.sala.nombre }}
+                        </p>
+
+                        <p>
+                            <strong>Fecha:</strong>
+                            {{ funcion.fecha|date:"d/m/Y" }}
+                        </p>
+
+                        <p>
+                            <strong>Hora:</strong>
+                            {{ funcion.hora|time:"H:i" }}
+                        </p>
+
+                        <p>
+                            <strong>Precio:</strong>
+                            ${{ funcion.precio }}
+                        </p>
+
+                        <a
+                            href="{% url 'seleccionar_asientos' funcion.id %}"
+                            class="boton-asientos"
+                        >
+                            Seleccionar asientos
+                        </a>
+                    </div>
+                {% empty %}
+                    <p class="sin-funciones">
+                        No hay funciones disponibles.
+                    </p>
+                {% endfor %}
+
+            </div>
+        {% empty %}
+            <div class="sin-peliculas">
+                <p>No hay películas registradas actualmente.</p>
+            </div>
+        {% endfor %}
+
+    </div>
+
+</div>
+
+<footer>
+    MOONLIGHT CINEMA
+</footer>
+
+</body>
+</html>
